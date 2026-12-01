@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Имя малышу">
+  <meta name="description" content="Выберите имя ребёнку свайпами: 15 имён, никаких регистраций и комнат.">
+  <title>Имя малышу — выбор свайпами</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">♥</div>
+        <div>
+          <h1>Имя малышу</h1>
+          <p id="tagline">Один выбор — одно имя</p>
+        </div>
+      </div>
+      <button class="ghost" id="home-button" type="button" hidden>Сначала</button>
+    </header>
+
+    <!-- Знакомство -->
+    <section class="view" id="view-welcome" hidden>
+      <div class="welcome">
+        <p class="eyebrow">Свайп-выбор</p>
+        <h2>Как вас зовут?</h2>
+        <p class="lead">15 имён и пара минут. Вправо — нравится, влево — пропустить. Всё сохраняется на этом устройстве.</p>
+        <form id="name-form" novalidate>
+          <label class="field" for="player-name">
+            <span>Ваше имя</span>
+            <input id="player-name" name="player" type="text" maxlength="40" autocomplete="given-name" placeholder="Например, Аня" required>
+          </label>
+          <button class="primary" id="start-button" type="submit">Начать выбирать</button>
+        </form>
+        <button class="secondary" id="resume-button" type="button" hidden>Продолжить выбор</button>
+        <p class="hint">Можно листать кнопками или стрелками на клавиатуре. Вернуть карточку — кнопка ↺.</p>
+      </div>
+    </section>
+
+    <!-- Колода -->
+    <section class="view" id="view-deck" hidden>
+      <div class="meta">
+        <span id="progress-label">1 из 15</span>
+        <span class="hearts" id="liked-count">♥ 0</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Просмотрено имён" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progress">
+        <i id="progress-bar"></i>
+      </div>
+      <div class="deck" id="deck" aria-live="polite"></div>
+      <div class="actions">
+        <button class="round skip" id="skip-button" type="button" aria-label="Пропустить имя">✕</button>
+        <button class="round undo" id="undo-button" type="button" aria-label="Вернуть прошлое имя" disabled>↺</button>
+        <button class="round like" id="like-button" type="button" aria-label="Имя нравится">♥</button>
+      </div>
+    </section>
+
+    <!-- Понравившиеся имена -->
+    <section class="view" id="view-result" hidden>
+      <div class="result">
+        <div class="result-head">
+          <p class="eyebrow">Ваш выбор</p>
+          <h2 id="result-title">Имена, которые понравились</h2>
+          <p id="result-subtitle"></p>
+        </div>
+        <ul class="liked-list" id="liked-list"></ul>
+        <div class="result-actions">
+          <button class="secondary" id="result-undo" type="button">Вернуть последнюю карточку</button>
+          <button class="secondary" id="restart-button" type="button">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Выбранное имя -->
+    <section class="view" id="view-chosen" hidden>
+      <div class="chosen">
+        <div class="heart-rain" id="heart-rain" aria-hidden="true"></div>
+        <p class="eyebrow">Имя выбрано</p>
+        <h2 id="chosen-name"></h2>
+        <ul class="forms" id="chosen-forms"></ul>
+        <p id="chosen-note">Решение сохранено на этом устройстве. Можно вернуться к списку или пройти выбор заново.</p>
+      </div>
+      <div class="result-actions">
+        <button class="primary" id="chosen-share" type="button">Поделиться именем</button>
+        <button class="secondary" id="chosen-back" type="button">Вернуться к списку</button>
+        <button class="secondary" id="chosen-restart" type="button">Пройти заново</button>
+      </div>
+    </section>
+
+    <p class="footer" id="footer">Без регистрации и без интернета — данные остаются у вас</p>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">Выбрать это имя?</h3>
+    <p id="confirm-text"></p>
+    <div class="row">
+      <button class="no" id="confirm-no" type="button">Ещё подумаю</button>
+      <button class="yes" id="confirm-yes" type="button">Да, это имя</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="names.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
