@@ -654,6 +654,7 @@
     function offerUpdate(worker) {
       waitingWorker = worker;
       if (bar) bar.hidden = false;
+      document.body.classList.add("update-ready");
     }
 
     navigator.serviceWorker.addEventListener("controllerchange", function () {

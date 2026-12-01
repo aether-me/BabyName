@@ -589,6 +589,8 @@ dialog .row .no { background: rgba(44, 36, 52, 0.07); color: var(--ink); }
   cursor: pointer;
 }
 
+body.update-ready .footer { opacity: 0; }
+
 @media (max-height: 700px) {
   .deck { min-height: 320px; }
   .welcome { padding: 22px 20px; }
