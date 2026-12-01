@@ -58,6 +58,13 @@ node solo/tools/publish.js --no-wait       # не ждать пересборк�
 
 Публикация не затрагивает Netlify, production-сайт и Supabase.
 
+## Проверка PWA
+
+1. Откройте сайт в Chrome → DevTools → **Application → Manifest**: ошибок нет, видны иконки 192×192 и 512×512.
+2. **Application → Service Workers**: статус `activated`, scope `/babyname-solo/`.
+3. **Network → Offline**, затем перезагрузите страницу — экран выбора откроется из кэша, прогресс сохранится.
+4. **Application → Cache Storage**: ровно один кэш `babyname-solo-<сборка>`. После обновления старый кэш удаляется, а внизу появляется полоса «Доступно обновление».
+
 ## Что внутри
 
 | Файл | Назначение |
