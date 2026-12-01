@@ -1,0 +1,66 @@
+name: Publish BabyName Solo
+
+# Синхронизирует папку solo/ из aether-me/BabyName в корень этого репозитория
+# и позволяет GitHub Pages пересобрать сайт. Запускается по расписанию и вручную.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-solo
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPOSITORY: aether-me/BabyName
+  # Пока Solo живёт в ветке эксперимента. После слияния в main замените на main.
+  SOURCE_REF: experiment/babyname-solo
+  PUBLISH_BRANCH: main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published site
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Checkout Solo sources
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ env.SOURCE_REF }}
+          path: source
+          sparse-checkout: solo
+          persist-credentials: false
+
+      - name: Copy application files
+        run: |
+          set -euo pipefail
+          rsync -a --delete \
+            --exclude ".git" --exclude ".github" --exclude ".nojekyll" \
+            --exclude "tools" --exclude "publishing" \
+            source/solo/ site/
+          build="$(git -C source rev-parse --short=8 HEAD)"
+          sed -i "s/__BUILD_ID__/${build}/" site/sw.js
+          touch site/.nojekyll
+          echo "BUILD=${build}" >> "$GITHUB_ENV"
+
+      - name: Commit and push when changed
+        run: |
+          set -euo pipefail
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Solo не изменился — публикация не нужна."
+            exit 0
+          fi
+          git add -A
+          git commit -m "Publish Solo ${BUILD}"
+          git push origin "HEAD:${PUBLISH_BRANCH}"

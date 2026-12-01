@@ -640,6 +640,63 @@
     }
   });
 
+  // ── Обновление приложения ──────────────────────────────────
+
+  (function setupServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+
+    var bar = document.getElementById("update-bar");
+    var button = document.getElementById("update-button");
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    var waitingWorker = null;
+
+    function offerUpdate(worker) {
+      waitingWorker = worker;
+      if (bar) bar.hidden = false;
+    }
+
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
+
+    if (button) {
+      button.addEventListener("click", function () {
+        if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        else location.reload();
+      });
+    }
+
+    navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).then(function (registration) {
+      function track(worker) {
+        if (!worker) return;
+        function check() {
+          if (worker.state === "installed" && navigator.serviceWorker.controller) offerUpdate(worker);
+        }
+        check();
+        worker.addEventListener("statechange", check);
+      }
+
+      track(registration.installing);
+      track(registration.waiting);
+      registration.addEventListener("updatefound", function () {
+        track(registration.installing);
+      });
+
+      function checkForUpdate() {
+        if (document.hidden) return;
+        registration.update().catch(function () {});
+      }
+
+      document.addEventListener("visibilitychange", checkForUpdate);
+      setInterval(checkForUpdate, 60 * 60 * 1000);
+    }).catch(function () {
+      /* Без Service Worker приложение работает как обычная страница. */
+    });
+  })();
+
   // ── Старт ──────────────────────────────────────────────────
 
   if (state.chosen) showChosen();

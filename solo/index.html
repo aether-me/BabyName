@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff4f2">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Имя малышу">
   <meta name="description" content="Выберите имя ребёнку свайпами: 15 имён, никаких регистраций и комнат.">
   <title>Имя малышу — выбор свайпами</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -101,6 +107,11 @@
       <button class="yes" id="confirm-yes" type="button">Да, это имя</button>
     </div>
   </dialog>
+
+  <div class="update-bar" id="update-bar" role="status" aria-live="polite" hidden>
+    <span>Доступно обновление</span>
+    <button type="button" id="update-button">Обновить</button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
